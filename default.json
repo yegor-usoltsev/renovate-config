@@ -1,0 +1,71 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "group:all",
+    ":enablePreCommit"
+  ],
+  "timezone": "Europe/Minsk",
+  "schedule": [
+    "* * * * 6"
+  ],
+  "automerge": true,
+  "platformAutomerge": false,
+  "major": {
+    "automerge": false
+  },
+  "packageRules": [
+    {
+      "description": "Wait 3 days so broken or hijacked releases are replaced before they reach a PR",
+      "matchDatasources": [
+        "go",
+        "maven",
+        "npm",
+        "pypi"
+      ],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Linters, formatters and type checkers add rules even in patch releases, so they update separately once a month (on the first Saturday)",
+      "matchPackageNames": [
+        "@astrojs/check",
+        "@eslint/*",
+        "@shadcn/lint",
+        "@typescript-eslint/*",
+        "@typescript/native*",
+        "ansible-lint",
+        "astral-sh/ruff-pre-commit",
+        "check-jsonschema",
+        "com.pinterest.ktlint*",
+        "eslint",
+        "eslint-*",
+        "github.com/golangci/golangci-lint{/,}**",
+        "github.com/rhysd/actionlint",
+        "github.com/zricethezav/gitleaks/v8",
+        "golangci/golangci-lint",
+        "golangci/golangci-lint-action",
+        "hadolint-py",
+        "mvdan.cc/sh/v3",
+        "org.jmailen.kotlinter",
+        "oxfmt",
+        "oxlint",
+        "oxlint-*",
+        "pre-commit/pre-commit-hooks",
+        "prettier",
+        "prettier-plugin-*",
+        "ruff",
+        "shellcheck-py",
+        "svelte-check",
+        "typescript",
+        "ultracite",
+        "yegor-usoltsev/pre-commit-hooks",
+        "zizmor"
+      ],
+      "groupName": "lint tooling",
+      "groupSlug": "lint",
+      "schedule": [
+        "* * 1-7 * 6"
+      ]
+    }
+  ]
+}
