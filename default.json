@@ -9,11 +9,6 @@
   "schedule": [
     "* * * * 6"
   ],
-  "automerge": true,
-  "platformAutomerge": false,
-  "major": {
-    "automerge": false
-  },
   "packageRules": [
     {
       "description": "Wait 3 days so broken or hijacked releases are replaced before they reach a PR",

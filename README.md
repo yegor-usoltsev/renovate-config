@@ -21,7 +21,6 @@ The Gitea preset `renovate-bot/renovate-config` extends this one and adds the Gi
 - Opens and updates the weekly PR on Saturdays, in the `Europe/Minsk` time zone.
 - Puts linters, formatters and type checkers (ultracite, oxlint, oxfmt, ESLint and its plugins, Prettier, TypeScript, golangci-lint, kotlinter, the pre-commit hook repositories and the tools they pin) into a separate `lint tooling` PR on the first Saturday of each month. These packages add rules even in patch releases, so their failures no longer block the other updates.
 - Holds npm, Maven, Go and PyPI releases for 3 days (`minimumReleaseAge`), so a broken or hijacked release is usually replaced before it reaches a PR.
-- Merges non-major updates once CI passes. Renovate merges them itself on a later run (`platformAutomerge: false`), so the PR never merges before its checks finish. Major updates wait for a manual merge.
 
 Security updates ignore the schedule, the grouping and the release age by default, so they still arrive as soon as Renovate finds them.
 
