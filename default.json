@@ -9,6 +9,10 @@
   "schedule": [
     "* * * * 6"
   ],
+  "postUpdateOptions": [
+    "gomodTidy",
+    "gomodUpdateImportPaths"
+  ],
   "packageRules": [
     {
       "description": "Wait 3 days so broken or hijacked releases are replaced before they reach a PR",
@@ -19,6 +23,13 @@
         "pypi"
       ],
       "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Bump the go directive in go.mod, which Renovate otherwise leaves alone",
+      "matchDatasources": [
+        "golang-version"
+      ],
+      "rangeStrategy": "bump"
     },
     {
       "description": "Linters, formatters and type checkers add rules even in patch releases, so they update separately once a month (on the first Saturday)",
