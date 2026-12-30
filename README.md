@@ -1,10 +1,6 @@
-# Renovate Config
+# Renovate config
 
-Shared [Renovate](https://docs.renovatebot.com/) preset for my repositories on GitHub and on my self-hosted Gitea. It keeps the update schedule and the global package rules in one place.
-
-## Use the preset
-
-Add the preset to the `extends` array in a repository's `.github/renovate.json`:
+`default.json` is the [Renovate](https://docs.renovatebot.com/) preset for my repositories. On GitHub, a repository needs only this `.github/renovate.json`:
 
 ```json
 {
@@ -13,22 +9,15 @@ Add the preset to the `extends` array in a repository's `.github/renovate.json`:
 }
 ```
 
-The Gitea preset `renovate-bot/renovate-config` extends this one and adds the Gitea-only settings: reviewers, host credentials, OSV vulnerability alerts and post-upgrade autofix tasks.
+- Every Saturday (`Europe/Minsk`), one PR updates everything, including the hooks in `.pre-commit-config.yaml` and the `go` directive in `go.mod`.
+- Linters, formatters and type checkers come in a separate `lint tooling` PR on the first Saturday of the month: they add rules even in patch releases, and a failure there does not block the other updates.
+- npm, Maven, Go and PyPI releases wait 3 days, so a broken or hijacked one is usually replaced before it reaches a PR.
+- Security updates on GitHub ignore the schedule, the groups and the 3 days.
 
-## What the preset does
+The preset for my Gitea, `renovate-bot/renovate-config`, extends this one with an assignee, a reviewer and what Renovate cannot look up there.
 
-- Extends `config:recommended`, groups all updates into one PR (`group:all`) and updates the `rev` pins in `.pre-commit-config.yaml`.
-- Opens and updates the weekly PR on Saturdays, in the `Europe/Minsk` time zone.
-- Puts linters, formatters and type checkers (ultracite, oxlint, oxfmt, ESLint and its plugins, Prettier, TypeScript, golangci-lint, kotlinter, the pre-commit hook repositories and the tools they pin) into a separate `lint tooling` PR on the first Saturday of each month. These packages add rules even in patch releases, so their failures no longer block the other updates.
-- Holds npm, Maven, Go and PyPI releases for 3 days (`minimumReleaseAge`), so a broken or hijacked release is usually replaced before it reaches a PR.
-- Bumps the `go` directive in `go.mod` to new Go releases and runs `go mod tidy` after Go module updates, also rewriting import paths on major updates.
-
-Security updates ignore the schedule, the grouping and the release age by default, so they still arrive as soon as Renovate finds them.
-
-## Validate
+Validate a change as CI does, in addition to `prek run --all-files`:
 
 ```sh
 npx --yes --package renovate@45 -- renovate-config-validator --no-global --strict default.json .github/renovate.json
 ```
-
-CI runs the same check and the prek hooks from `.pre-commit-config.yaml` on every push.
